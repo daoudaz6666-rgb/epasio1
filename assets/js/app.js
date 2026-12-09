@@ -33,7 +33,10 @@
     shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   };
-  const icon = (name, size = 24) =>
+  // Seuls les symboles nécessaires aux commandes restent (thème, flèches du slider).
+  // Toutes les autres icônes décoratives ont été retirées du site.
+  const CONTROL_ICONS = ["sun", "moon", "chevL", "chevR"];
+  const icon = (name, size = 24) => !CONTROL_ICONS.includes(name) ? "" :
     `<svg class="icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
 
   const link = (path, label, cls = "", attrs = "") =>
@@ -100,8 +103,8 @@
             <img src="${S.brand.logo}" alt="EPASIO" class="footer__logo">
             <p>Location d'engins, exploitation minière, transport de minerais et fourniture de matériaux BTP.</p>
             <div class="socials">
-              <a href="${c.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon("facebook", 18)}</a>
-              <a href="${c.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${icon("linkedin", 18)}</a>
+              <a href="${c.facebook}" target="_blank" rel="noopener">Facebook</a>
+              <a href="${c.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
             </div>
           </div>
           <div>
@@ -123,9 +126,9 @@
           <div>
             <h4>Contact</h4>
             <ul class="footer__contact">
-              <li>${icon("pin", 18)}<span>${c.location}</span></li>
-              <li>${icon("phone", 18)}<a href="${c.phoneHref}">${c.phone}</a></li>
-              <li>${icon("mail", 18)}<a href="mailto:${c.email}">${c.email}</a></li>
+              <li><small>Adresse</small><span>${c.location}</span></li>
+              <li><small>Téléphone</small><a href="${c.phoneHref}">${c.phone}</a></li>
+              <li><small>E-mail</small><a href="mailto:${c.email}">${c.email}</a></li>
             </ul>
           </div>
         </div>
@@ -207,7 +210,7 @@
         <div class="container hero__strip-grid">
           ${S.services.map((s, i) => `
             <a href="#/services" class="strip-item" style="--n:${i}">
-              <span class="strip-item__icon">${icon(s.icon, 22)}</span>
+              <span class="strip-item__thumb"><img src="${s.image}" alt="" loading="lazy"></span>
               <span class="strip-item__text">
                 <small>0${i + 1}</small>
                 <strong>${s.label}</strong>
@@ -237,10 +240,9 @@
             <a href="#/services" class="service-card" data-reveal="up" data-tilt="4">
               <div class="service-card__img">
                 <img src="${s.image}" alt="" loading="lazy">
-                <span class="service-card__num">0${i + 1}</span>
               </div>
               <div class="service-card__body">
-                <span class="service-card__icon">${icon(s.icon, 26)}</span>
+                <span class="service-card__icon">0${i + 1}</span>
                 <h3>${s.title}</h3>
                 <p>${s.short}</p>
                 <span class="service-card__more">Découvrir ${icon("arrow", 16)}</span>
@@ -258,7 +260,7 @@
         <div class="about__media" data-reveal="left">
           <div class="about__img about__img--main"><img src="${S.why[2].image}" alt="Engins EPASIO sur chantier" loading="lazy"></div>
           <div class="about__img about__img--sub" data-reveal="zoom" data-delay="300"><img src="${S.why[5].image}" alt="" loading="lazy"></div>
-          <div class="about__badge" data-reveal="zoom" data-delay="500">${icon("shield", 28)}<span>Sécurité &amp;<br>conformité</span></div>
+          <div class="about__badge" data-reveal="zoom" data-delay="500"><span>Sécurité &amp;<br>conformité</span></div>
         </div>
         <div class="about__content">
           <span class="kicker" data-reveal="up">Qui sommes-nous</span>
@@ -294,11 +296,11 @@
       <div class="container">
         ${sectionHead(S.values.kicker, S.values.title)}
         <div class="values-grid" data-stagger="120">
-          ${S.values.items.map(v => `
+          ${S.values.items.map((v, k) => `
             <div class="value-card" data-reveal="up" data-tilt="4">
               <div class="value-card__img"><img src="${v.image}" alt="" loading="lazy"></div>
               <div class="value-card__body">
-                <span class="value-card__icon">${icon(v.icon, 24)}</span>
+                <span class="value-card__icon">0${k + 1}</span>
                 <h3>${v.title}</h3>
                 <p>${v.text}</p>
               </div>
@@ -319,7 +321,7 @@
             <div class="slider__track">
               ${S.testimonials.map(t => `
                 <figure class="testimonial">
-                  <span class="testimonial__quote">${icon("quote", 44)}</span>
+                  <span class="testimonial__quote" aria-hidden="true">“</span>
                   <blockquote>${t.text}</blockquote>
                   <figcaption>
                     <img src="${t.image}" alt="" loading="lazy">
@@ -354,7 +356,7 @@
           <p class="lead" data-reveal="up" data-delay="160">${c.intro}</p>
         </div>
         <div class="mission-card" data-reveal="right" data-tilt="4">
-          <span class="mission-card__icon">${icon("target", 34)}</span>
+          <span class="mission-card__kicker">Ce qui nous guide</span>
           <h3>Notre mission</h3>
           <p>${c.mission}</p>
         </div>
@@ -398,11 +400,11 @@
       <div class="container">
         ${sectionHead(S.values.kicker, S.values.title)}
         <div class="values-grid" data-stagger="120">
-          ${S.values.items.map(v => `
+          ${S.values.items.map((v, k) => `
             <div class="value-card" data-reveal="up" data-tilt="4">
               <div class="value-card__img"><img src="${v.image}" alt="" loading="lazy"></div>
               <div class="value-card__body">
-                <span class="value-card__icon">${icon(v.icon, 24)}</span>
+                <span class="value-card__icon">0${k + 1}</span>
                 <h3>${v.title}</h3>
                 <p>${v.text}</p>
               </div>
@@ -430,7 +432,7 @@
     <section class="section">
       <div class="container">
         <nav class="service-tabs" data-reveal="up" aria-label="Services">
-          ${S.services.map((s, i) => `<a href="#/services" data-scroll="${s.id}" class="service-tab">${icon(s.icon, 20)}<span>0${i + 1}</span></a>`).join("")}
+          ${S.services.map((s, i) => `<a href="#/services" data-scroll="${s.id}" class="service-tab"><img src="${s.image}" alt="" loading="lazy"><span><small>0${i + 1}</small>${s.label}</span></a>`).join("")}
         </nav>
         ${S.services.map((s, i) => `
           <article class="service-row ${i % 2 ? "is-reverse" : ""}" id="svc-${s.id}">
@@ -439,7 +441,7 @@
               <span class="service-row__num">0${i + 1}</span>
             </div>
             <div class="service-row__content">
-              <span class="service-row__icon" data-reveal="zoom">${icon(s.icon, 30)}</span>
+              <span class="kicker" data-reveal="up">Service 0${i + 1}</span>
               <h2 data-reveal="up" data-delay="80">${s.title}</h2>
               <p data-reveal="up" data-delay="160">${s.long}</p>
               <ul class="checklist" data-stagger="90">
@@ -480,7 +482,7 @@
           <img src="${p.image}" alt="" loading="lazy">
           <span class="project__cat">${icon(svc.icon, 16)} ${svc.label}</span>
           ${demoBadge()}
-          <span class="project__zoom">${icon("arrow", 20)}</span>
+          <span class="project__zoom">Voir le projet</span>
         </div>
         <div class="project__body">
           <div class="project__meta"><span>${icon("pin", 15)} ${p.location}</span><span>${p.year}</span></div>
@@ -671,15 +673,15 @@
       <div class="container">
         <div class="contact-cards" data-stagger="120">
           <a class="contact-card" href="${c.phoneHref}" data-reveal="up" data-tilt="5">
-            <span class="contact-card__icon">${icon("phone", 26)}</span>
+            <span class="contact-card__kicker">Appelez-nous</span>
             <h3>Téléphone</h3><p>${c.phone}</p>
           </a>
           <a class="contact-card" href="mailto:${c.email}" data-reveal="up" data-tilt="5">
-            <span class="contact-card__icon">${icon("mail", 26)}</span>
+            <span class="contact-card__kicker">Écrivez-nous</span>
             <h3>E-mail</h3><p>${c.email}</p>
           </a>
           <a class="contact-card" href="https://www.google.com/maps?q=${c.lat},${c.lng}" target="_blank" rel="noopener" data-reveal="up" data-tilt="5">
-            <span class="contact-card__icon">${icon("pin", 26)}</span>
+            <span class="contact-card__kicker">Venez nous voir</span>
             <h3>Adresse</h3><p>${c.location}</p>
           </a>
         </div>

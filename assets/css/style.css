@@ -1042,3 +1042,93 @@ main { outline: none; }
   .marquee__track, .hero__ticker-track { animation: none !important; }
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* =========================================================
+   Remplacement des icônes (photos, numéros, libellés)
+   ========================================================= */
+/* Barre des services de l'accueil : mini-photo ronde */
+.strip-item__thumb {
+  flex-shrink: 0; width: 50px; height: 50px; border-radius: 50%; overflow: hidden;
+  border: 2px solid rgba(245,163,0,.7); transition: border-color .4s, transform .5s var(--ease);
+}
+.strip-item__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.strip-item:hover .strip-item__thumb { border-color: var(--accent); transform: scale(1.08); }
+.strip-item:hover .strip-item__thumb img { transform: scale(1.15); }
+@media (max-width: 900px) { .strip-item__thumb { width: 42px; height: 42px; } }
+
+/* Cartes services et valeurs : numéro dans le carré orange */
+.service-card__icon, .value-card__icon {
+  font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em;
+}
+
+/* Listes : petit trait orange à la place de la coche */
+.checklist li { gap: .9rem; }
+.checklist li::before {
+  content: ""; flex-shrink: 0; width: 22px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* Badge « À propos » sans icône */
+.about__badge { padding: 1rem 1.4rem; }
+
+/* Témoignages : grand guillemet typographique */
+.testimonial__quote {
+  display: block; font-family: Georgia, "Times New Roman", serif; font-size: 5.5rem; line-height: .6;
+  height: 2.6rem; color: var(--accent); margin-bottom: 1rem;
+}
+
+/* Carte mission */
+.mission-card__kicker {
+  display: inline-block; margin-bottom: .9rem; padding: .3rem .8rem; border-radius: 999px;
+  background: rgba(245,163,0,.15); color: var(--accent); font-family: var(--font-head);
+  font-weight: 600; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* Onglets de la page Services : mini-photo + nom */
+.service-tab { padding: .45rem 1.2rem .45rem .45rem; gap: .8rem; }
+.service-tab img {
+  width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  transition: transform .5s var(--ease);
+}
+.service-tab span { display: grid; text-align: left; line-height: 1.2; font-size: .92rem; }
+.service-tab small { font-size: .7rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); transition: color .3s; }
+.service-tab:hover img { transform: scale(1.1) rotate(-4deg); }
+.service-tab:hover small { color: var(--accent-ink); }
+
+/* Réalisations : pastille « Voir le projet » */
+.project__zoom {
+  width: auto; height: auto; padding: .45rem .9rem; border-radius: 999px;
+  font-family: var(--font-head); font-weight: 600; font-size: .82rem;
+  transform: translateY(-8px);
+}
+.project:hover .project__zoom { transform: none; }
+
+/* Cartes contact : petite phrase à la place de l'icône */
+.contact-card { position: relative; overflow: hidden; }
+.contact-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease);
+}
+.contact-card:hover::before { transform: scaleX(1); }
+.contact-card__kicker {
+  display: inline-block; margin-bottom: .9rem; padding: .35rem .9rem; border-radius: 999px;
+  background: rgba(245,163,0,.12); color: var(--accent); font-family: var(--font-head);
+  font-weight: 600; font-size: .82rem; transition: background .4s, color .4s;
+}
+.contact-card:hover .contact-card__kicker { background: var(--accent); color: var(--accent-ink); }
+.contact-card p { font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; color: var(--text); }
+
+/* Pied de page : réseaux en boutons texte, contact avec libellés */
+.socials a { width: auto; height: auto; padding: .5rem 1rem; border-radius: 999px; font-size: .88rem; font-weight: 600; }
+.footer__contact li { display: grid; gap: .1rem; }
+.footer__contact small {
+  color: var(--accent); font-family: var(--font-head); font-weight: 600;
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* Fenêtre de détail des projets : libellés sans icône */
+.modal__facts li { display: block; }
+
+/* Carte de la carte (plan) */
+.map__card { gap: 0; }
