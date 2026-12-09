@@ -132,6 +132,8 @@ window.SITE = {
       { src: "assets/img/accueil/slide-4.jpg", mobile: "assets/img/accueil/slide-4-mobile.jpg", alt: "Tombereau articulé chargé de terre", pos: "35% 50%" },
       { src: "assets/img/accueil/slide-5.jpg", mobile: "assets/img/accueil/slide-5-mobile.jpg", alt: "Dumper dans une carrière", pos: "50% 50%" },
       { src: "assets/img/accueil/slide-6.jpg", mobile: "assets/img/accueil/slide-6-mobile.jpg", alt: "Chargeuse dans une galerie de mine souterraine", pos: "70% 55%" },
+      // ⚠ Photo Alamy (réf. A6112A) avec filigrane, non achetée : à remplacer par la version sous licence
+      { src: "assets/img/accueil/slide-7.jpg", mobile: "assets/img/accueil/slide-7-mobile.jpg", alt: "Flotte de tombereaux articulés en file sur un chantier", pos: "60% 55%" },
     ],
   },
 
@@ -144,6 +146,7 @@ window.SITE = {
     { src: "assets/img/accueil/slide-6-mobile.jpg", caption: "Mines souterraines" },
     { src: "assets/img/accueil/slide-1-mobile.jpg", caption: "Pistes minières" },
     { src: "assets/img/accueil/slide-5-mobile.jpg", caption: "Carrières" },
+    { src: "assets/img/accueil/slide-7-mobile.jpg", caption: "Flotte de tombereaux" },
   ],
 
   services: [
