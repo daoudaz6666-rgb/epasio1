@@ -178,11 +178,17 @@
     const h = S.hero;
     return `
     <section class="hero">
-      <div class="hero__bg">
-        <img src="${h.image}" srcset="${h.imageSmall} 1280w, ${h.image} 2560w" sizes="(max-width: 900px) 100vw, 62vw"
-             alt="Dumper chargé sur un site minier" fetchpriority="high" decoding="async">
+      <div class="hero__bg" id="heroSlides">
+        ${h.slides.map((s, i) => `
+          <div class="hero__slide ${i === 0 ? "is-active" : ""}">
+            <img src="${s.src}" srcset="${s.mobile} 1000w, ${s.src} 1920w" sizes="100vw"
+                 alt="${s.alt}" style="object-position:${s.pos || "50% 50%"}"
+                 ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+          </div>`).join("")}
       </div>
-      <p class="hero__credit">${h.credit}</p>
+      <div class="hero__dots" id="heroDots" style="--slide-time:${h.slideTime}ms" role="tablist" aria-label="Photos">
+        ${h.slides.map((s, i) => `<button class="hero__dot ${i === 0 ? "is-active" : ""}" data-i="${i}" aria-label="Photo ${i + 1} : ${s.alt}"><span></span></button>`).join("")}
+      </div>
       <div class="hero__overlay"></div>
       <canvas id="dust" class="hero__dust"></canvas>
       <div class="container hero__content">
@@ -581,6 +587,50 @@
     FX.onCleanup(() => { removeEventListener("keydown", onKey); document.body.style.overflow = ""; });
   }
 
+  /* Diaporama de l'accueil : fondu enchaîné + zoom lent, barres cliquables */
+  function bindHeroSlides() {
+    const wrap = $("#heroSlides"), dotsWrap = $("#heroDots");
+    if (!wrap) return;
+    const slides = [...wrap.children], dots = [...dotsWrap.children];
+    const time = S.hero.slideTime || 6000;
+    let index = 0, timer = null;
+
+    const go = i => {
+      const prev = index;
+      index = (i + slides.length) % slides.length;
+      if (prev !== index) {
+        slides[prev].classList.remove("is-active");
+        slides[prev].classList.add("is-leaving");
+        setTimeout(() => slides[prev].classList.remove("is-leaving"), 1500);
+      }
+      // relance le zoom et l'animation de la barre
+      slides[index].classList.remove("is-active"); void slides[index].offsetWidth;
+      slides[index].classList.add("is-active");
+      dots.forEach((d, k) => {
+        d.classList.toggle("is-done", k < index);
+        d.classList.remove("is-active"); void d.offsetWidth;
+        d.classList.toggle("is-active", k === index);
+      });
+    };
+    const start = () => {
+      clearInterval(timer);
+      if (FX.reduced || slides.length < 2) return;
+      timer = setInterval(() => go(index + 1), time);
+    };
+    dotsWrap.addEventListener("click", e => {
+      const b = e.target.closest(".hero__dot");
+      if (b) { go(+b.dataset.i); start(); }
+    });
+    // Pause quand l'onglet n'est pas visible (économise la batterie)
+    const onVis = () => { if (document.hidden) { clearInterval(timer); dotsWrap.classList.add("is-paused"); } else { dotsWrap.classList.remove("is-paused"); go(index); start(); } };
+    document.addEventListener("visibilitychange", onVis);
+    // Précharge la photo suivante pour un fondu sans à-coup
+    slides.slice(1).forEach(s => { const img = s.querySelector("img"); img.loading = "eager"; });
+
+    start();
+    FX.onCleanup(() => { clearInterval(timer); document.removeEventListener("visibilitychange", onVis); });
+  }
+
   /* Aperçu sur l'accueil : les 3 projets les plus récents */
   const homeProjects = () => `
     <section class="section section--alt">
@@ -758,6 +808,7 @@
     bindServiceTabs();
     bindTimeline();
     bindProjects();
+    bindHeroSlides();
     app.focus({ preventScroll: true });
 
     if (!first && !FX.reduced) {

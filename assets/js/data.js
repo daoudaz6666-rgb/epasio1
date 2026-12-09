@@ -122,10 +122,17 @@ window.SITE = {
     kicker: "Bienvenue chez EPASIO",
     title: ["Des solutions", "solides pour vos", "chantiers & mines"],
     text: "Location d'engins de chantier, exploitation minière, transport de minerais et fourniture de matériaux : EPASIO met à votre disposition des solutions fiables et adaptées aux réalités du terrain.",
-    // Photo : Roy Luck, Wikimedia Commons, licence CC BY 2.0 (crédit obligatoire)
-    image: "assets/img/hero-dumper.jpg",
-    imageSmall: "assets/img/hero-dumper-1280.jpg",
-    credit: 'Photo : Roy Luck – <a href="https://commons.wikimedia.org/wiki/File:Caterpillar_haul_truck,_Luminant_Energy_Kosse_lignite_mine_(5556779421).jpg" target="_blank" rel="noopener">CC BY 2.0</a>',
+    // Diaporama : photos dans assets/img/accueil/ (version ordinateur + version mobile).
+    // `pos` = cadrage (object-position) pour garder l'engin visible à droite du texte.
+    slideTime: 6000, // durée d'affichage de chaque photo, en millisecondes
+    slides: [
+      { src: "assets/img/accueil/slide-1.jpg", mobile: "assets/img/accueil/slide-1-mobile.jpg", alt: "Dumper minier chargé de minerai", pos: "60% 55%" },
+      { src: "assets/img/accueil/slide-2.jpg", mobile: "assets/img/accueil/slide-2-mobile.jpg", alt: "Pelle hydraulique chargeant un camion benne", pos: "70% 50%" },
+      { src: "assets/img/accueil/slide-3.jpg", mobile: "assets/img/accueil/slide-3-mobile.jpg", alt: "Grand dumper sur une piste minière", pos: "65% 50%" },
+      { src: "assets/img/accueil/slide-4.jpg", mobile: "assets/img/accueil/slide-4-mobile.jpg", alt: "Tombereau articulé chargé de terre", pos: "35% 50%" },
+      { src: "assets/img/accueil/slide-5.jpg", mobile: "assets/img/accueil/slide-5-mobile.jpg", alt: "Dumper dans une carrière", pos: "50% 50%" },
+      { src: "assets/img/accueil/slide-6.jpg", mobile: "assets/img/accueil/slide-6-mobile.jpg", alt: "Chargeuse dans une galerie de mine souterraine", pos: "70% 55%" },
+    ],
   },
 
   services: [
