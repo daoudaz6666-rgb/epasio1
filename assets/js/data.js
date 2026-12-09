@@ -135,6 +135,17 @@ window.SITE = {
     ],
   },
 
+  // Bande de photos qui défile sous l'accueil (remplace les chiffres clés)
+  gallery: [
+    { src: "assets/img/accueil/engin-793f.jpg", caption: "Transport de minerai" },
+    { src: "assets/img/accueil/slide-2-mobile.jpg", caption: "Chargement sur site" },
+    { src: "assets/img/accueil/slide-4-mobile.jpg", caption: "Tombereaux articulés" },
+    { src: "assets/img/accueil/slide-3-mobile.jpg", caption: "Engins de grande capacité" },
+    { src: "assets/img/accueil/slide-6-mobile.jpg", caption: "Mines souterraines" },
+    { src: "assets/img/accueil/slide-1-mobile.jpg", caption: "Pistes minières" },
+    { src: "assets/img/accueil/slide-5-mobile.jpg", caption: "Carrières" },
+  ],
+
   services: [
     {
       id: "location", label: "Location d'engins", tag: "Chantiers & génie civil",
@@ -143,7 +154,7 @@ window.SITE = {
       short: "Des engins et équipements adaptés à vos travaux de construction et de génie civil.",
       long: "Pelles, chargeuses, niveleuses, compacteurs, camions… Nous mettons à votre disposition un parc d'engins modernes et entretenus régulièrement, avec ou sans opérateur, pour des durées courtes ou longues.",
       points: ["Parc moderne et entretenu", "Avec ou sans opérateur", "Location courte ou longue durée"],
-      image: IMG + "HFJEJ.jpg",
+      image: "assets/img/accueil/slide-2-mobile.jpg",
     },
     {
       id: "vente", label: "Vente d'engins lourds", tag: "Mines, industrie & BTP",
@@ -152,7 +163,7 @@ window.SITE = {
       short: "Engins lourds et fournitures pour les secteurs miniers, industriels et du BTP.",
       long: "Nous accompagnons les entreprises dans l'acquisition d'engins lourds et de fournitures, en sélectionnant des équipements robustes, performants et adaptés à leurs besoins opérationnels.",
       points: ["Conseil à l'achat", "Équipements robustes", "Commerce général"],
-      image: IMG + "36bdce4a0ab5907b0bc4db4ab0883a14.jpg",
+      image: "assets/img/accueil/engin-793f.jpg",
     },
     {
       id: "minerais", label: "Transport de minerais", tag: "Sur sites miniers",
@@ -161,7 +172,7 @@ window.SITE = {
       short: "Un transport de minerais sécurisé et efficace sur vos sites d'exploitation.",
       long: "Nos équipes assurent le transport de minerais dans le respect strict des normes de sécurité, avec une organisation logistique pensée pour garantir la continuité de votre production.",
       points: ["Sécurité avant tout", "Ponctualité", "Logistique maîtrisée"],
-      image: IMG + "try-2.jpg",
+      image: "assets/img/accueil/slide-1-mobile.jpg",
     },
     {
       id: "materiaux", label: "Sable & gravillons", tag: "Livrés sur vos chantiers",
@@ -170,7 +181,7 @@ window.SITE = {
       short: "Collecte et approvisionnement en sable et gravillons pour vos chantiers.",
       long: "Nous assurons la collecte, le chargement et la livraison de sable et de gravillons directement sur vos chantiers, dans les délais convenus et en quantité adaptée à l'avancement de vos travaux.",
       points: ["Livraison sur site", "Délais respectés", "Volumes à la demande"],
-      image: IMG + "b58adce0e0d9085433bc3172ffbe2d16-1-1.jpg",
+      image: "assets/img/accueil/slide-4-mobile.jpg",
     },
   ],
 
@@ -192,10 +203,10 @@ window.SITE = {
     kicker: "Nos valeurs",
     title: "Agir avec intégrité et dévouement",
     items: [
-      { icon: "handshake", title: "Confiance et relations authentiques", text: "La transparence et la confiance guident nos relations avec nos partenaires, nos clients et nos collaborateurs." },
-      { icon: "star", title: "Excellence et dépassement des attentes", text: "Nous visons au-delà des standards du secteur pour offrir le meilleur à nos clients." },
-      { icon: "users", title: "Valorisation des talents", text: "Nous valorisons nos collaborateurs et accompagnons le développement de leurs compétences." },
-      { icon: "home", title: "Équilibre travail et famille", text: "Un environnement de travail sain qui permet à chacun de concilier vie professionnelle et vie familiale." },
+      { icon: "handshake", title: "Confiance et relations authentiques", text: "La transparence et la confiance guident nos relations avec nos partenaires, nos clients et nos collaborateurs.", image: "assets/img/valeurs/confiance.jpg" },
+      { icon: "star", title: "Excellence et dépassement des attentes", text: "Nous visons au-delà des standards du secteur pour offrir le meilleur à nos clients.", image: "assets/img/valeurs/excellence.jpg" },
+      { icon: "users", title: "Valorisation des talents", text: "Nous valorisons nos collaborateurs et accompagnons le développement de leurs compétences.", image: "assets/img/valeurs/talents.jpg" },
+      { icon: "home", title: "Équilibre travail et famille", text: "Un environnement de travail sain qui permet à chacun de concilier vie professionnelle et vie familiale.", image: "assets/img/valeurs/equilibre.jpg" },
     ],
   },
 

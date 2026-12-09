@@ -219,12 +219,13 @@
       </nav>
     </section>
 
-    <section class="stats">
-      <div class="container stats__grid" data-stagger="120">
-        <div class="stat" data-reveal="up"><strong data-count="4">0</strong><span>Pôles d'activité</span></div>
-        <div class="stat" data-reveal="up"><strong data-count="3">0</strong><span>Secteurs : Mines, BTP, Logistique</span></div>
-        <div class="stat" data-reveal="up"><strong data-count="5">0</strong><span>Partenaires de confiance</span></div>
-        <div class="stat" data-reveal="up"><strong data-count="100" data-suffix="%">0</strong><span>Engagement sécurité</span></div>
+    <section class="photo-band" aria-label="Nos engins en photos">
+      <div class="photo-band__track">
+        ${[...S.gallery, ...S.gallery].map((g, i) => `
+          <figure class="photo-band__item" ${i >= S.gallery.length ? 'aria-hidden="true"' : ""}>
+            <img src="${g.src}" alt="${i < S.gallery.length ? g.caption : ""}" loading="lazy" decoding="async">
+            <figcaption>${g.caption}</figcaption>
+          </figure>`).join("")}
       </div>
     </section>
 
@@ -233,12 +234,17 @@
         ${sectionHead("Nos services", "Ce que nous faisons pour vous", "Des prestations complètes pour les secteurs minier, industriel et du BTP.")}
         <div class="services-grid" data-stagger="110">
           ${S.services.map((s, i) => `
-            <a href="#/services" class="service-card" data-reveal="up" data-tilt="6">
-              <span class="service-card__num">0${i + 1}</span>
-              <span class="service-card__icon">${icon(s.icon, 30)}</span>
-              <h3>${s.title}</h3>
-              <p>${s.short}</p>
-              <span class="service-card__more">Découvrir ${icon("arrow", 16)}</span>
+            <a href="#/services" class="service-card" data-reveal="up" data-tilt="4">
+              <div class="service-card__img">
+                <img src="${s.image}" alt="" loading="lazy">
+                <span class="service-card__num">0${i + 1}</span>
+              </div>
+              <div class="service-card__body">
+                <span class="service-card__icon">${icon(s.icon, 26)}</span>
+                <h3>${s.title}</h3>
+                <p>${s.short}</p>
+                <span class="service-card__more">Découvrir ${icon("arrow", 16)}</span>
+              </div>
             </a>`).join("")}
         </div>
         <div class="center mt-lg" data-reveal="up">
@@ -289,10 +295,13 @@
         ${sectionHead(S.values.kicker, S.values.title)}
         <div class="values-grid" data-stagger="120">
           ${S.values.items.map(v => `
-            <div class="value-card" data-reveal="up" data-tilt="5">
-              <span class="value-card__icon">${icon(v.icon, 30)}</span>
-              <h3>${v.title}</h3>
-              <p>${v.text}</p>
+            <div class="value-card" data-reveal="up" data-tilt="4">
+              <div class="value-card__img"><img src="${v.image}" alt="" loading="lazy"></div>
+              <div class="value-card__body">
+                <span class="value-card__icon">${icon(v.icon, 24)}</span>
+                <h3>${v.title}</h3>
+                <p>${v.text}</p>
+              </div>
             </div>`).join("")}
         </div>
       </div>
@@ -390,10 +399,13 @@
         ${sectionHead(S.values.kicker, S.values.title)}
         <div class="values-grid" data-stagger="120">
           ${S.values.items.map(v => `
-            <div class="value-card" data-reveal="up" data-tilt="5">
-              <span class="value-card__icon">${icon(v.icon, 30)}</span>
-              <h3>${v.title}</h3>
-              <p>${v.text}</p>
+            <div class="value-card" data-reveal="up" data-tilt="4">
+              <div class="value-card__img"><img src="${v.image}" alt="" loading="lazy"></div>
+              <div class="value-card__body">
+                <span class="value-card__icon">${icon(v.icon, 24)}</span>
+                <h3>${v.title}</h3>
+                <p>${v.text}</p>
+              </div>
             </div>`).join("")}
         </div>
       </div>
